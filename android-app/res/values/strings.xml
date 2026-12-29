@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Plain launcher name so app stores do not flag the fancy font.
+         Inside the app the fancy brand is used. -->
+    <string name="app_name">Venom Ban Checker</string>
+</resources>

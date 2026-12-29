@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Standard blue theme, Dark: black page, white text,
+         royal-blue primary, brighter semantic steps. -->
+    <color name="app_background">#000000</color>
+    <color name="surface">#1C1C1E</color>
+    <color name="surface_alt">#2C2C2E</color>
+    <color name="surface_elevated">#1C1C1E</color>
+    <color name="stroke">#38383A</color>
+    <color name="accent">#2563EB</color>
+    <color name="accent_pressed">#1D4ED8</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#AEAEB2</color>
+    <color name="success">#22C55E</color>
+    <color name="warning">#FBBF24</color>
+    <color name="danger">#F87171</color>
+    <color name="info">#3B82F6</color>
+    <color name="favorite">#FBBF24</color>
+    <color name="premium">#A78BFA</color>
+    <color name="ripple">#4D2563EB</color>
+    <color name="system_bar">#00000000</color>
+    <color name="icon_background">#000000</color>
+</resources>

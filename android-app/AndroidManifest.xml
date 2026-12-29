@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.venombanchecker.app"
+    android:versionCode="34"
+    android:versionName="5.6.1">
+
+    <uses-sdk
+        android:minSdkVersion="24"
+        android:targetSdkVersion="35" />
+
+    <!-- INTERNET: status checks + update manifest/download.
+         POST_NOTIFICATIONS: unban alerts (asked at runtime on
+         Android 13+). RECEIVE_BOOT_COMPLETED: reschedule watch alarms
+         after restart. VIBRATE: notification vibration.
+         REQUEST_INSTALL_PACKAGES: in-app updater hands the verified
+         update APK to Android's installer (user still confirms).
+         ACCESS_NETWORK_STATE: validated-internet gate and
+         update download on Wi-Fi or mobile data.
+         SCHEDULE_EXACT_ALARM: exact appeal-outcome recheck alarm on
+         Android 12+ when the user grants it (not granted by default
+         from Android 13; Settings, Apps, Special app access, Alarms
+         and reminders). Without the grant the app falls back to an
+         inexact alarm. USE_EXACT_ALARM is not declared: it is
+         auto-granted but restricted to alarm-clock/calendar apps. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <queries>
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+        <package android:name="org.telegram.messenger" />
+        <package android:name="org.telegram.messenger.web" />
+        <!-- Telegram Login widget "Open Telegram" deep links. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="tg" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" android:host="t.me" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:debuggable="false"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="false">
+
+        <!-- Full-screen: @style/AppTheme lays the window out
+             behind the status/navigation bars and the display
+             cutout with transparent bars; Ui.enableEdgeToEdge
+             applies the same at runtime for the in-app theme
+             choice and Ui.applySafeInsets keeps content in the
+             safe area. resizeableActivity avoids letterboxing
+             on tall/large screens and in multi-window. -->
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode|density"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Android App Links: one autoVerify filter per host so a
+                 host whose /.well-known/assetlinks.json is not live yet
+                 cannot block verification of the others. Each host must
+                 serve assetlinks.json naming this package + the release
+                 signing certificate, or links to that host stay in the
+                 browser. Handled in MainActivity.handleOpenIntent:
+                 opens Home/checker, prefills ?number= only (no auto-check). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https"
+                    android:host="venomtechwrld.name.ng" />
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https"
+                    android:host="www.venomtechwrld.name.ng" />
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https"
+                    android:host="check.venomtechwrld.name.ng" />
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https"
+                    android:host="api.venomtechwrld.name.ng" />
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https"
+                    android:host="app.venomtechwrld.name.ng" />
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https"
+                    android:host="download.venomtechwrld.name.ng" />
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https"
+                    android:host="pair.venomtechwrld.name.ng" />
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https"
+                    android:host="cdn.venomtechwrld.name.ng" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".WatchReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.venombanchecker.app.WATCH_CHECK" />
+                <action android:name="com.venombanchecker.app.WATCH_RECHECK" />
+                <action android:name="com.venombanchecker.app.WATCH_STOP" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <!-- Exact-alarm grant toggled in Settings: reschedule
+                     so the grant (or its loss) applies at once. -->
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".CheckWidget"
+            android:exported="true"
+            android:label="Venom Ban Checker">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_check_info" />
+        </receiver>
+
+        <provider
+            android:name=".UpdateProvider"
+            android:authorities="com.venombanchecker.app.update"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <provider
+            android:name=".ShareProvider"
+            android:authorities="com.venombanchecker.app.share"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

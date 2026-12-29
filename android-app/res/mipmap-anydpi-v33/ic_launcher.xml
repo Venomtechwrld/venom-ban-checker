@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 13+: adds the monochrome (themed icon) layer:
+     the exact V silhouette the launcher tints from the
+     user's wallpaper/theme colours. Background and
+     foreground resolve light/dark by resource qualifier
+     (drawable / drawable-night). Older Android uses
+     mipmap-anydpi-v26, which has no monochrome element. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
+</adaptive-icon>

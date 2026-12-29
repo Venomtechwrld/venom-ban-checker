@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Full-screen standard theme: the page runs behind the
+         status bar, navigation bar and display cutout with
+         transparent bars (Ui.enableEdgeToEdge does the same at
+         runtime for the in-app Light/Dark/Auto choice, and
+         Ui.applySafeInsets keeps content in the safe area).
+         Tap feedback is a rounded ripple, never a square
+         outline. -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/app_background</item>
+        <item name="android:colorBackground">@color/app_background</item>
+        <item name="android:colorPrimary">@color/accent</item>
+        <item name="android:colorPrimaryDark">@color/accent_pressed</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorControlNormal">@color/text_secondary</item>
+        <item name="android:colorControlActivated">@color/accent</item>
+        <item name="android:colorControlHighlight">@color/ripple</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@color/system_bar</item>
+        <item name="android:navigationBarColor">@color/system_bar</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:selectableItemBackground">@drawable/ripple_rounded</item>
+        <item name="android:selectableItemBackgroundBorderless">@drawable/ripple_rounded</item>
+        <item name="android:alertDialogTheme">@style/AppDialogTheme</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+
+    <style name="AppDialogTheme" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_background</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:selectableItemBackground">@drawable/ripple_rounded</item>
+        <item name="android:selectableItemBackgroundBorderless">@drawable/ripple_rounded</item>
+    </style>
+</resources>
