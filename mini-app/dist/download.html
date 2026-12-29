@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download 𝐕𝐄𝐍𝐎𝐌 𝐁𝐀𝐍 𝐂𝐇𝐄𝐂𝐊𝐄𝐑 Android App</title>
+<meta name="description" content="Download the 𝐕𝐄𝐍𝐎𝐌 𝐁𝐀𝐍 𝐂𝐇𝐄𝐂𝐊𝐄𝐑 Android app.">
+<link rel="icon" href="/assets/bot-profile.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#ecfeff;background:radial-gradient(900px 600px at 20% 0%,rgba(45,212,191,.35),transparent 60%),radial-gradient(800px 600px at 90% 100%,rgba(52,211,153,.25),transparent 60%),#04141a}
+.card{width:min(460px,100%);text-align:center;padding:34px 26px;border:1px solid rgba(45,212,191,.45);border-radius:28px;background:rgba(8,28,36,.92);box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.logo{width:92px;height:92px;border-radius:24px;object-fit:cover;border:2px solid rgba(45,212,191,.7);box-shadow:0 0 34px rgba(45,212,191,.45)}
+h1{font-size:25px;line-height:1.25;margin:18px 0 8px}p{color:#b7d8dc;line-height:1.55;margin:8px 0}
+.btn{display:block;margin-top:16px;padding:15px 18px;border-radius:17px;text-decoration:none;font-weight:900;color:#03211e;background:linear-gradient(110deg,#a4f5f1,#2dd4bf 55%,#34d399)}
+.btn.secondary{color:#ecfeff;background:rgba(255,255,255,.08);border:1px solid rgba(45,212,191,.45)}
+.small{font-size:13px;color:#8fb8bc}
+</style>
+</head>
+<body>
+<main class="card">
+<img class="logo" src="/assets/bot-profile.jpg" alt="𝐕𝐄𝐍𝐎𝐌 𝐁𝐀𝐍 𝐂𝐇𝐄𝐂𝐊𝐄𝐑 logo">
+<h1>𝐕𝐄𝐍𝐎𝐌 𝐁𝐀𝐍 𝐂𝐇𝐄𝐂𝐊𝐄𝐑</h1>
+<p id="status">Your Android app download is starting…</p>
+<p class="small">After the download starts, you will be taken to the main website.</p>
+<a class="btn" id="download" href="/venom-ban-checker.bin" download="venom-ban-checker.apk">Download Android App</a>
+<a class="btn secondary" href="/">Open Website</a>
+</main>
+<iframe id="download-frame" title="Download" hidden></iframe>
+<script>
+(function () {
+  var started = false;
+  function startDownload() {
+    if (started) return;
+    started = true;
+    document.getElementById('download-frame').src = '/venom-ban-checker.bin';
+    document.getElementById('status').textContent = 'Downloading… taking you to the main website.';
+    window.setTimeout(function () { window.location.replace('/'); }, 2200);
+  }
+  document.getElementById('download').addEventListener('click', function (event) {
+    event.preventDefault();
+    startDownload();
+  });
+  window.setTimeout(startDownload, 350);
+})();
+</script>
+</body>
+</html>
