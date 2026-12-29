@@ -22,7 +22,8 @@ Check a WhatsApp number's account status in seconds — banned, temporarily bann
 | Channel | [@number_venom](https://t.me/number_venom) |
 | Support | [support@venomtechwrld.name.ng](mailto:support@venomtechwrld.name.ng) |
 | API contact | [api@venomtechwrld.name.ng](mailto:api@venomtechwrld.name.ng) |
-| Privacy | [app.venomtechwrld.name.ng/privacy](https://app.venomtechwrld.name.ng/privacy/) |
+| Privacy | [app.venomtechwrld.name.ng/privacy](https://app.venomtechwrld.name.ng/privacy/) · [privacy@venomtechwrld.name.ng](mailto:privacy@venomtechwrld.name.ng) |
+| Documentation | [github.com/Venomtechwrld/venom-ban-checker](https://github.com/Venomtechwrld/venom-ban-checker) · [Checker API repo](https://github.com/Venomtechwrld/whatsapp-ban-checker-api) |
 
 ## Repository structure
 - `bot/` — Telegram bot (TG Cloud serverless modules, tests)

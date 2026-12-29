@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ban Checker API — 𝐕𝐄𝐍𝐎𝐌 𝐁𝐀𝐍 𝐂𝐇𝐄𝐂𝐊𝐄𝐑 | VENOM TECH WRLD</title>
+<meta name="description" content="Official 𝐕𝐄𝐍𝐎𝐌 𝐁𝐀𝐍 𝐂𝐇𝐄𝐂𝐊𝐄𝐑 API. Check WhatsApp account ban status completely free, no API key.">
+<link rel="canonical" href="https://api.venomtechwrld.name.ng/">
+<meta property="og:title" content="Ban Checker API — 𝐕𝐄𝐍𝐎𝐌 𝐁𝐀𝐍 𝐂𝐇𝐄𝐂𝐊𝐄𝐑">
+<meta property="og:description" content="Check WhatsApp account ban status from your own app or bot. Completely free, no API key.">
+<meta property="og:image" content="https://app.venomtechwrld.name.ng/assets/logo.jpg">
+<style>
+:root{--blue:#2563eb;--bg:#fff;--card:#f6f8ff;--text:#0b1220;--muted:#5b6b82;--border:#dbe4f5;--code:#0b1220;--code-text:#e6efff}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#0a0f1c;--text:#f4f7ff;--muted:#9db0cc;--border:#1c2a47;--code:#0a0f1c}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:24px 18px 64px}
+header{display:flex;align-items:center;gap:14px;padding:10px 0 22px;border-bottom:1px solid var(--border)}
+header img{width:56px;height:56px;border-radius:14px;object-fit:cover}
+.brand{font-weight:800;font-size:20px}.sub{color:var(--muted);font-size:14px}
+.hero{padding:38px 0 8px}.hero h1{font-size:clamp(30px,6vw,46px);margin:0 0 10px;line-height:1.12}
+.hero p{color:var(--muted);font-size:17px;max-width:680px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.pill{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 6px}
+.btn{background:var(--blue);color:#fff;border-radius:12px;padding:12px 20px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+h2{margin:40px 0 10px;font-size:24px}h3{margin:26px 0 8px;font-size:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+pre{background:var(--code);color:var(--code-text);border-radius:14px;padding:16px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.method{font-weight:800;color:var(--blue)}
+.muted{color:var(--muted)}footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="https://app.venomtechwrld.name.ng/assets/logo.jpg" alt="VENOM TECH WRLD logo">
+<div><div class="brand">𝐕𝐄𝐍𝐎𝐌 𝐁𝐀𝐍 𝐂𝐇𝐄𝐂𝐊𝐄𝐑</div><div class="sub">Ban Checker API · VENOM TECH WRLD</div></div>
+</header>
+
+<section class="hero">
+<h1>WhatsApp Ban Checker API</h1>
+<p>Check the ban status of a WhatsApp number from your own app, bot or website. One focused endpoint, completely free with no API key, and clear results: banned or not, ban type, violation, and whether an appeal is available.</p>
+<div class="pills"><span class="pill">Free</span><span class="pill">No API key</span><span class="pill">GET &amp; POST</span><span class="pill">JSON response</span></div>
+<div class="btns">
+<a class="btn" href="#check">Start checking — free</a>
+<a class="btn ghost" href="https://check.venomtechwrld.name.ng/">Try the checker</a>
+<a class="btn ghost" href="https://t.me/venom_mod_bot/check">Open Mini App</a>
+</div>
+</section>
+
+<h2>Base URL</h2>
+<div class="card"><code>https://api.venomtechwrld.name.ng</code></div>
+
+<h2>Authentication</h2>
+<p><strong>None. The API is completely free — no API key, no signup.</strong> Just send the number.</p>
+
+<h2 id="check">Check a number</h2>
+<div class="card"><span class="method">POST</span> <code>/check/status</code> &nbsp;·&nbsp; <span class="method">GET</span> <code>/check/status?number=+1234567890</code></div>
+<table>
+<tr><th>Parameter</th><th>Required</th><th>Description</th></tr>
+<tr><td><code>number</code></td><td>Yes</td><td>Full international number with country code, for example <code>+1234567890</code>. Spaces, brackets and dashes are cleaned automatically.</td></tr>
+</table>
+
+<h3>Example — cURL</h3>
+<pre>curl -X POST https://api.venomtechwrld.name.ng/check/status \
+  -H "content-type: application/json" \
+  -d '{"number":"+1234567890"}'</pre>
+
+<h3>Example — JavaScript</h3>
+<pre>const res = await fetch("https://api.venomtechwrld.name.ng/check/status", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ number: "+1234567890" })
+});
+const data = await res.json();</pre>
+
+<h3>Example — Python</h3>
+<pre>import requests
+res = requests.post(
+    "https://api.venomtechwrld.name.ng/check/status",
+    json={"number": "+1234567890"},
+)
+print(res.json())</pre>
+
+<h3>Response</h3>
+<pre>{
+  "ok": true,
+  "number": "+1234567890",
+  "country": "United States",
+  "banStatus": "not_banned",
+  "isBanned": false,
+  "officialWhatsApp": false,
+  "banType": null,
+  "violation": null,
+  "canAppeal": null,
+  "appealStatus": null,
+  "appealCreated": null,
+  "full": { }
+}</pre>
+<p class="muted">The <code>full</code> field carries the complete result data. Fields that do not apply to a number are returned as <code>null</code>.</p>
+
+<h2>Limits</h2>
+<p>Completely free, with fair-use rate limits only to prevent abuse:</p>
+<table>
+<tr><th>Limit</th><th>Value</th></tr>
+<tr><td>Per IP address</td><td>30 requests / minute</td></tr>
+<tr><td>Per number checked</td><td>10 requests / minute</td></tr>
+</table>
+<p class="muted">Rate-limit headers (<code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code>, <code>X-RateLimit-Reset</code>) are included in check responses. Questions: <a href="mailto:api@venomtechwrld.name.ng">api@venomtechwrld.name.ng</a>.</p>
+
+<h2>Errors</h2>
+<table>
+<tr><th>Status</th><th>Code</th><th>Meaning</th></tr>
+<tr><td>400</td><td><code>invalid_number</code></td><td>A valid international number is required.</td></tr>
+<tr><td>404</td><td><code>not_found</code></td><td>Unknown endpoint.</td></tr>
+<tr><td>429</td><td><code>rate_limited</code></td><td>Too many requests — wait and try again.</td></tr>
+<tr><td>502</td><td><code>checker_unavailable</code></td><td>The checker is temporarily unavailable.</td></tr>
+</table>
+
+<h2>Health</h2>
+<div class="card"><span class="method">GET</span> <code>/health</code> — free, no API key.</div>
+
+<h2>More from VENOM TECH WRLD</h2>
+<div class="btns">
+<a class="btn ghost" href="https://t.me/venom_mod_bot">Telegram Bot</a>
+<a class="btn ghost" href="https://check.venomtechwrld.name.ng/">Check Website</a>
+<a class="btn ghost" href="https://app.venomtechwrld.name.ng/">Android App</a>
+<a class="btn ghost" href="https://app.venomtechwrld.name.ng/privacy/">Privacy Policy</a>
+<a class="btn ghost" href="https://github.com/Venomtechwrld/venom-ban-checker">Documentation on GitHub</a>
+<a class="btn ghost" href="https://github.com/Venomtechwrld/whatsapp-ban-checker-api">Checker API Repo</a>
+</div>
+
+<footer>
+<p><strong>VENOM TECH WRLD</strong> · API support: <a href="mailto:api@venomtechwrld.name.ng">api@venomtechwrld.name.ng</a> · General support: <a href="mailto:support@venomtechwrld.name.ng">support@venomtechwrld.name.ng</a></p>
+<p>This service is not affiliated with WhatsApp or Meta.</p>
+</footer>
+</div>
+</body>
+</html>
