@@ -14,7 +14,7 @@
 // the last bot/Mini App interaction. Fail-open everywhere: sync must never
 // break a check, a settings tap, or Mini App open.
 //
-// The secret below is server-side only (tgcloud modules are never shipped to
+// The secret is server-side only and must be set privately, never committed (tgcloud modules are never shipped to
 // the Mini App frontend). The same value must be set as the BOT_DATA_SECRET
 // secret on the Cloudflare `check` Worker. Rotate by changing both and
 // redeploying both sides.
@@ -27,7 +27,7 @@ import { listWatches, setNotifyUnban } from './watches.js';
 import { LANGUAGES } from './ui.js';
 
 export const WEBSITE_SYNC_URL = 'https://check.venomtechwrld.name.ng/api/internal/bot-sync';
-export const WEBSITE_SYNC_SECRET = '703f8494df4cb991c09284bc0a963777955770690ce4746b0dbb08404392e31e';
+export const WEBSITE_SYNC_SECRET = 'YOUR_WEBSITE_SYNC_SECRET'; // Set the real value privately; never commit it.
 
 const THEMES = ['auto', 'light', 'dark'];
 const migrateTheme = value => ['gold', 'emerald', 'royal', 'rose'].includes(value) ? 'dark' : value;
