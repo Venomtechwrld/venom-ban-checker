@@ -1,12 +1,13 @@
 <div align="center">
+
 <img src="assets/logo.jpg" alt="VENOM TECH WRLD" width="160">
-# 𝐕𝐄𝐍𝐎𝐌 𝐁𝐀𝐍 𝐂𝐇𝐄𝐂𝐊𝐄𝐑
-### WhatsApp Account Status — bot, Mini App, Android app, website and API in one repository
-[![Check](https://img.shields.io/badge/CHECK_A_NUMBER-2563EB?style=for-the-badge)](https://check.venomtechwrld.name.ng)
-[![Bot](https://img.shields.io/badge/TELEGRAM_BOT-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/venom_mod_bot)
-[![Mini App](https://img.shields.io/badge/MINI_APP-7C3AED?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/venom_mod_bot/check)
-[![App](https://img.shields.io/badge/ANDROID_APP-16A34A?style=for-the-badge&logo=android&logoColor=white)](https://app.venomtechwrld.name.ng)
-[![API](https://img.shields.io/badge/BAN_CHECKER_API-0891B2?style=for-the-badge)](https://api.venomtechwrld.name.ng)
+
+<h1>𝐕𝐄𝐍𝐎𝐌 𝐁𝐀𝐍 𝐂𝐇𝐄𝐂𝐊𝐄𝐑</h1>
+
+<h3>WhatsApp Account Status — bot, Mini App, Android app, website and API in one repository</h3>
+
+<a href="https://check.venomtechwrld.name.ng"><img alt="Check" src="https://img.shields.io/badge/CHECK_A_NUMBER-2563EB?style=for-the-badge"></a> <a href="https://t.me/venom_mod_bot"><img alt="Bot" src="https://img.shields.io/badge/TELEGRAM_BOT-26A5E4?style=for-the-badge&amp;logo=telegram&amp;logoColor=white"></a> <a href="https://t.me/venom_mod_bot/check"><img alt="Mini App" src="https://img.shields.io/badge/MINI_APP-7C3AED?style=for-the-badge&amp;logo=telegram&amp;logoColor=white"></a> <a href="https://app.venomtechwrld.name.ng"><img alt="App" src="https://img.shields.io/badge/ANDROID_APP-16A34A?style=for-the-badge&amp;logo=android&amp;logoColor=white"></a> <a href="https://api.venomtechwrld.name.ng"><img alt="API" src="https://img.shields.io/badge/BAN_CHECKER_API-0891B2?style=for-the-badge"></a>
+
 </div>
 
 Check a WhatsApp number's account status in seconds — banned, temporarily banned, restricted or active — with history, live stats, favorites and unban notifications, in 21 languages. No WhatsApp password or verification code is ever asked for.
