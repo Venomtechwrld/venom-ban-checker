@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ban Checker API — 𝐕𝐄𝐍𝐎𝐌 𝐁𝐀𝐍 𝐂𝐇𝐄𝐂𝐊𝐄𝐑 | VENOM TECH WRLD</title>
-<meta name="description" content="Official 𝐕𝐄𝐍𝐎𝐌 𝐁𝐀𝐍 𝐂𝐇𝐄𝐂𝐊𝐄𝐑 API. Check WhatsApp account ban status completely free, no API key.">
+<meta name="description" content="Official 𝐕𝐄𝐍𝐎𝐌 𝐁𝐀𝐍 𝐂𝐇𝐄𝐂𝐊𝐄𝐑 API. Check WhatsApp account ban status completely free. Optional free API key with Google or email sign-in.">
 <link rel="canonical" href="https://api.venomtechwrld.name.ng/">
 <meta property="og:title" content="Ban Checker API — 𝐕𝐄𝐍𝐎𝐌 𝐁𝐀𝐍 𝐂𝐇𝐄𝐂𝐊𝐄𝐑">
-<meta property="og:description" content="Check WhatsApp account ban status from your own app or bot. Completely free, no API key.">
+<meta property="og:description" content="Check WhatsApp account ban status from your own app or bot. Completely free. Optional free API key.">
 <meta property="og:image" content="https://app.venomtechwrld.name.ng/assets/logo.jpg">
 <style>
 :root{--blue:#2563eb;--bg:#fff;--card:#f6f8ff;--text:#0b1220;--muted:#5b6b82;--border:#dbe4f5;--code:#0b1220;--code-text:#e6efff}
@@ -43,10 +43,11 @@ pre{background:var(--code);color:var(--code-text);border-radius:14px;padding:16p
 
 <section class="hero">
 <h1>WhatsApp Ban Checker API</h1>
-<p>Check the ban status of a WhatsApp number from your own app, bot or website. One focused endpoint, completely free with no API key, and clear results: banned or not, ban type, violation, and whether an appeal is available.</p>
-<div class="pills"><span class="pill">Free</span><span class="pill">No API key</span><span class="pill">GET &amp; POST</span><span class="pill">JSON response</span></div>
+<p>Check the ban status of a WhatsApp number from your own app, bot or website. One focused endpoint, completely free with no key required, and clear results: banned or not, ban type, violation, and whether an appeal is available.</p>
+<div class="pills"><span class="pill">Free</span><span class="pill">No key required</span><span class="pill">Optional free API key</span><span class="pill">GET &amp; POST</span><span class="pill">JSON response</span></div>
 <div class="btns">
 <a class="btn" href="#check">Start checking — free</a>
+<a class="btn ghost" href="/dashboard">Get free API key</a>
 <a class="btn ghost" href="https://check.venomtechwrld.name.ng/">Try the checker</a>
 <a class="btn ghost" href="https://t.me/venom_mod_bot/check">Open Mini App</a>
 </div>
@@ -56,7 +57,8 @@ pre{background:var(--code);color:var(--code-text);border-radius:14px;padding:16p
 <div class="card"><code>https://api.venomtechwrld.name.ng</code></div>
 
 <h2>Authentication</h2>
-<p><strong>None. The API is completely free — no API key, no signup.</strong> Just send the number.</p>
+<p><strong>None required. The API is completely free — no API key, no signup.</strong> Just send the number.</p>
+<p>Want a higher limit? <a href="/dashboard"><strong>Sign in with Google or email</strong></a> to get a <strong>free API key</strong> and usage tracking. Send it as <code>Authorization: Bearer YOUR_FREE_KEY</code>.</p>
 
 <h2 id="check">Check a number</h2>
 <div class="card"><span class="method">POST</span> <code>/check/status</code> &nbsp;·&nbsp; <span class="method">GET</span> <code>/check/status?number=+1234567890</code></div>
@@ -107,7 +109,8 @@ print(res.json())</pre>
 <p>Completely free, with fair-use rate limits only to prevent abuse:</p>
 <table>
 <tr><th>Limit</th><th>Value</th></tr>
-<tr><td>Per IP address</td><td>30 requests / minute</td></tr>
+<tr><td>Per IP address (no key)</td><td>30 requests / minute</td></tr>
+<tr><td>With free API key</td><td>120 requests / minute</td></tr>
 <tr><td>Per number checked</td><td>10 requests / minute</td></tr>
 </table>
 <p class="muted">Rate-limit headers (<code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code>, <code>X-RateLimit-Reset</code>) are included in check responses. Questions: <a href="mailto:api@venomtechwrld.name.ng">api@venomtechwrld.name.ng</a>.</p>
@@ -122,7 +125,7 @@ print(res.json())</pre>
 </table>
 
 <h2>Health</h2>
-<div class="card"><span class="method">GET</span> <code>/health</code> — free, no API key.</div>
+<div class="card"><span class="method">GET</span> <code>/health</code> — free.</div>
 
 <h2>More from VENOM TECH WRLD</h2>
 <div class="btns">

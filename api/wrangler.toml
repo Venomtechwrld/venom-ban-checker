@@ -2,13 +2,16 @@ name = "api"
 main = "dist/worker.js"
 compatibility_date = "2026-12-01"
 
-# Slim Ban Checker API only — completely free, no API key. The Worker
-# serves docs at /, /health, /check/status and 404 JSON for everything
-# else, including all old 700-endpoint catalog paths.
+# Slim Ban Checker API only — completely free, optional free API key.
+# Docs /, dashboard /dashboard, Google/email sign-in, /health,
+# /check/status; 404 JSON for everything else (old 700 catalog gone).
 routes = [
   { pattern = "api.venomtechwrld.name.ng/*", zone_name = "venomtechwrld.name.ng" },
 ]
 
-# No KV binding and no secrets on purpose: checks need no key and rate
-# limiting is in-memory, so checks burn zero KV writes.
-# Optional vars: CHECKER_BACKEND, IP_BURST_LIMIT=30, NUMBER_BURST_LIMIT=10
+# No KV binding: sessions/keys/email codes are stateless HMAC tokens and
+# rate limiting is in-memory, so checks burn zero KV writes.
+# Secrets (wrangler secret put / dashboard): SESSION_SECRET,
+# GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, RESEND_API_KEY
+# Vars: EMAIL_FROM, CHECKER_BACKEND, IP_BURST_LIMIT=30,
+# KEY_BURST_LIMIT=120, NUMBER_BURST_LIMIT=10

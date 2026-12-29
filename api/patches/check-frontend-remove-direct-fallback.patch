@@ -1,0 +1,47 @@
+--- a/venomtechwrld-frontends/check/app.js
++++ b/venomtechwrld-frontends/check/app.js
+@@ -10,7 +10,6 @@
+ const VENOM_APP_MARKER = 'venom-ban-checker';
+ const RTL_LANGUAGES = new Set(['ar', 'fa', 'ur']);
+ const BROWSER_STATUS_API_URL = '/api/status-check';
+-const DIRECT_STATUS_API_URL = 'https://api.venomtechwrld.name.ng/check/status';
+ let lastBrowserCheckAt = 0;
+ const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+ const emojiFiles = {
+@@ -1191,7 +1190,6 @@
+   const controller = new AbortController();
+   const timer = setTimeout(() => controller.abort(), 15_000);
+   let response;
+-  let usedDirectFallback = false;
+   try {
+     response = await fetch(BROWSER_STATUS_API_URL, {
+       method: 'POST',
+@@ -1201,17 +1199,6 @@
+       cache: 'no-store',
+       signal: controller.signal,
+     });
+-    if (response.status === 404 || response.status === 405) throw new Error('status_route_unavailable');
+-  } catch (error) {
+-    if (error?.name === 'AbortError') throw error;
+-    usedDirectFallback = true;
+-    response = await fetch(DIRECT_STATUS_API_URL, {
+-      method: 'POST',
+-      headers: { 'content-type': 'application/json' },
+-      body: JSON.stringify({ number }),
+-      cache: 'no-store',
+-      signal: controller.signal,
+-    });
+   } finally { clearTimeout(timer); }
+   let data;
+   try { data = await response.json(); } catch {}
+@@ -1243,10 +1230,6 @@
+     error.parameters = { code: 'CHECK_FAILED' };
+     throw error;
+   }
+-  if (usedDirectFallback) {
+-    // Save/sync + owner notification queue (guest or signed-in).
+-    fetch('/api/account/check-record', { method:'POST', headers:{'content-type':'application/json'}, credentials:'same-origin', body: JSON.stringify({ number, eventId, turnstileToken, data: originalData }) }).catch(() => {});
+-  }
+   return {
+     phone: data.phone.e164,
+     country: countryMetadata(data.phone.country),
