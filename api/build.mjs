@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync, copyFileSync, mkdirSync } from 'node:fs';
 const docs = readFileSync(new URL('./src/docs.html', import.meta.url), 'utf8');
-if (/manus\.space|catalog\.json|700 endpoints|700-endpoint/.test(docs)) throw new Error('docs must not contain old backend/catalog links');
+if (/manus\.space|catalog\.json|700 endpoints|700-endpoint|YOUR_API_KEY|api_key_required|x-api-key/.test(docs)) throw new Error('docs must not contain old backend/catalog/API-key wording');
 const template = readFileSync(new URL('./src/worker.template.js', import.meta.url), 'utf8');
 mkdirSync(new URL('./dist', import.meta.url), { recursive: true });
 mkdirSync(new URL('./pages', import.meta.url), { recursive: true });

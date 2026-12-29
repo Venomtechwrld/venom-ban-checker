@@ -29,7 +29,7 @@ Check a WhatsApp number's account status in seconds — banned, temporarily bann
 - `mini-app/` — Telegram Mini App readable source + built dist
 - `android-app/` — native Android app source (Java), resources, build script
 - `website/` — check website, app website, auth/sync Worker
-- `api/` — Ban Checker API (docs, health, `/check/status`, free API key)
+- `api/` — Ban Checker API (docs, health, `/check/status` — completely free, no API key)
 - `docs/` — product and sync documentation
 - `assets/` — logo, bot avatar, screenshots, feature graphic
 - `releases/` — release notes and checksums
@@ -37,11 +37,10 @@ Check a WhatsApp number's account status in seconds — banned, temporarily bann
 ## Ban Checker API
 ```bash
 curl -X POST https://api.venomtechwrld.name.ng/check/status \
-  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"number":"+1234567890"}'
 ```
-Free API key: 100 checks/day. Request access via [api@venomtechwrld.name.ng](mailto:api@venomtechwrld.name.ng).
+**Completely free — no API key, no signup.** Fair-use limits: 30 requests/minute per IP, 10/minute per number. Questions: [api@venomtechwrld.name.ng](mailto:api@venomtechwrld.name.ng).
 
 ## Configuration
 Secrets are never committed. Copy the `.env.example` placeholders in each part and supply your own bot token, checker backend, API secrets and signing keystore locally.
