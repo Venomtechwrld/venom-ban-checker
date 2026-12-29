@@ -6,7 +6,7 @@
 
 <h3>WhatsApp Account Status — bot, Mini App, Android app, website and API in one repository</h3>
 
-<a href="https://check.venomtechwrld.name.ng"><img alt="Check" src="https://img.shields.io/badge/CHECK_A_NUMBER-2563EB?style=for-the-badge"></a> <a href="https://t.me/venom_mod_bot"><img alt="Bot" src="https://img.shields.io/badge/TELEGRAM_BOT-26A5E4?style=for-the-badge&amp;logo=telegram&amp;logoColor=white"></a> <a href="https://t.me/venom_mod_bot/check"><img alt="Mini App" src="https://img.shields.io/badge/MINI_APP-7C3AED?style=for-the-badge&amp;logo=telegram&amp;logoColor=white"></a> <a href="https://app.venomtechwrld.name.ng"><img alt="App" src="https://img.shields.io/badge/ANDROID_APP-16A34A?style=for-the-badge&amp;logo=android&amp;logoColor=white"></a> <a href="https://api.venomtechwrld.name.ng"><img alt="API" src="https://img.shields.io/badge/BAN_CHECKER_API-0891B2?style=for-the-badge"></a>
+<a href="https://check.venomtechwrld.name.ng"><img alt="Check" src="https://img.shields.io/badge/CHECK_A_NUMBER-2563EB?style=for-the-badge"></a> <a href="https://t.me/venom_mod_bot"><img alt="Bot" src="https://img.shields.io/badge/TELEGRAM_BOT-2563EB?style=for-the-badge&amp;logo=telegram&amp;logoColor=white"></a> <a href="https://t.me/venom_mod_bot/check"><img alt="Mini App" src="https://img.shields.io/badge/MINI_APP-2563EB?style=for-the-badge&amp;logo=telegram&amp;logoColor=white"></a> <a href="https://app.venomtechwrld.name.ng"><img alt="App" src="https://img.shields.io/badge/ANDROID_APP-2563EB?style=for-the-badge&amp;logo=android&amp;logoColor=white"></a> <a href="https://api.venomtechwrld.name.ng"><img alt="API" src="https://img.shields.io/badge/BAN_CHECKER_API-2563EB?style=for-the-badge"></a>
 
 </div>
 
