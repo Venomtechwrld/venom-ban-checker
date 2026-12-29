@@ -1,0 +1,55 @@
+{
+  "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json",
+  "static": {
+    "headers": [
+      {
+        "path": "/*",
+        "set": {
+          "Referrer-Policy": "no-referrer"
+        }
+      },
+      {
+        "path": "/venom-ban-checker.bin",
+        "set": {
+          "Content-Disposition": "attachment; filename=\"venom-ban-checker.apk\""
+        }
+      }
+    ],
+    "immutable": [
+      "/assets/*",
+      "/vendor/*"
+    ],
+    "redirects": [
+      {
+        "from": "/download",
+        "to": "/download.html",
+        "status": 302
+      },
+      {
+        "from": "/venom-ban-checker.apk",
+        "to": "/venom-ban-checker.bin",
+        "status": 302
+      }
+    ],
+    "source": "dist",
+    "spa": true
+  },
+  "schedules": {
+    "recheck-watches": {
+      "task": "recheckWatches",
+      "cron": "*/30 * * * *"
+    },
+    "process-broadcast": {
+      "task": "processBroadcast",
+      "cron": "* * * * *"
+    },
+    "apk-reports": {
+      "task": "apkReports",
+      "cron": "* * * * *"
+    },
+    "website-sync": {
+      "task": "websiteSync",
+      "cron": "*/15 * * * *"
+    }
+  }
+}

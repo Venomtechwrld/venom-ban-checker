@@ -1,0 +1,15 @@
+{
+  "name": "venom_mod_bot",
+  "private": true,
+  "devDependencies": {
+    "@tgcloud/cli": "^0.3.0",
+    "clean-css": "5.3.3",
+    "javascript-obfuscator": "5.12.2"
+  },
+  "scripts": {
+    "deploy": "node tools/build-frontend.mjs && tgcloud push",
+    "status": "tgcloud status",
+    "run": "tgcloud run",
+    "build:frontend": "node tools/build-frontend.mjs"
+  }
+}
