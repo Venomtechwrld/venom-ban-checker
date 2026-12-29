@@ -1,0 +1,19 @@
+name = "check"
+main = "worker.js"
+compatibility_date = "2026-12-26"
+
+# Routes to add in Cloudflare: check.venomtechwrld.name.ng/api/* and
+# check.venomtechwrld.name.ng/download* (same-domain app download, no redirect)
+# KV bindings (already set in Cloudflare dashboard):
+# RATE is primary storage (keys prefixed venom-check:); ACCOUNT_KV is a
+# legacy read/write fallback with original unprefixed keys.
+# [[kv_namespaces]]
+# binding = "RATE"
+# id = "<kv-namespace-id>"
+# [[kv_namespaces]]
+# binding = "ACCOUNT_KV"
+# id = "<kv-namespace-id>"
+#
+# Secrets: SESSION_SECRET, BOT_DATA_SECRET (required for bot/Mini App sync;
+# must equal WEBSITE_SYNC_SECRET in venom_mod_bot/tgcloud/lib/website-sync.js)
+# Vars: BOT_DATA_URL (legacy optional pull hook; leave unset for hub sync)
